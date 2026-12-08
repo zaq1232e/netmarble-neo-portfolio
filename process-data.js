@@ -11,8 +11,8 @@ Object.assign(D.pages,{
     "process": [
       {
         "phase": "초기 구상",
-        "title": "가면과 망토의 앞·옆·뒤",
-        "body": "가면의 폭과 찢어진 망토 밑단을 다면도에서 맞춰, 돌아서도 같은 인물로 보이게 했습니다.",
+        "title": "작은 화면에 남길 가면과 망토",
+        "body": "붉은 후드와 흰 가면, 붕대를 외형 기준으로 정했습니다. 팀원의 첫 러프를 바탕으로, 어느 쪽을 봐도 가면과 망토가 먼저 읽히게 했습니다.",
         "images": [
           "first-paper-rough",
           "early-color-turnaround"
@@ -35,7 +35,7 @@ Object.assign(D.pages,{
       {
         "phase": "기준 도트 제작과 색감 수정",
         "title": "망토 주름과 다리 수정",
-        "body": "Claude의 첫 도트는 형태가 무너졌습니다. PixelLab 기본형의 망토 주름과 다리를 직접 고치고 배경에 맞춰 붉은색을 조정했습니다.",
+        "body": "Claude의 첫 도트는 형태가 무너졌습니다. PixelLab 기본형에서 큰 발을 덜고 망토 주름과 다리를 직접 고쳤습니다. 붉은색은 게임 배경에 맞췄습니다.",
         "images": [
           "early-dot-trial",
           "retouched-standard"
@@ -123,19 +123,6 @@ Object.assign(D.pages,{
     "stage": "전시 맵 완성 · 후속 베타 설계·검증 중",
     "process": [
       {
-        "phase": "플레이 목표",
-        "title": "하나의 자원, 두 가지 선택",
-        "body": "붉은 힘으로 적을 치거나 벽을 부술 수 있습니다. 회복도 같은 심장을 쓰게 해 다음 행동을 고민하게 했습니다.",
-        "images": [
-          "red",
-          "heal"
-        ],
-        "extraTitle": "초기 기획 · 린 캔버스",
-        "extraImages": [
-          "plan"
-        ]
-      },
-      {
         "phase": "초기 실패 시안 · 전시판",
         "title": "뿌리에 묻힌 발판",
         "body": "전체 이미지로 만든 맵은 발판 하나도 옮기기 어려웠습니다. 전시 지형을 직접 찍고, 뿌리는 바위 안으로 넣어 밟는 면을 살렸습니다.",
@@ -153,7 +140,7 @@ Object.assign(D.pages,{
       {
         "phase": "출시판 베타 동선 검증",
         "title": "새 능력으로 돌아오는 길",
-        "body": "첫 방은 걷기와 낮은 점프로 시작합니다. 닿지 않는 길을 먼저 보여 주고 기술을 얻은 뒤 돌아오도록 설계했습니다.",
+        "body": "처음 배수로를 지날 때는 붉은 균열만 보입니다. 석공에게 벽 깨기를 배우고 벽차기를 얻어 돌아오면, 굴뚝 너머 은신처에서 장신구를 찾도록 설계했습니다.",
         "images": [
           "map",
           "start"
@@ -232,15 +219,15 @@ Object.assign(D.pages,{
     "world": "comma",
     "nav": "공간 정리와 여백",
     "title": "생활이 남는 방",
-    "intro": "라이프스타일 브랜드 comma,의 ‘여백’을 반지하 자취방 정리 게임으로 기획했습니다. 이미지 시안으로 규칙과 화면을 검토했습니다.",
-    "me": "공간 정리 규칙 기획, 방 배치·화풍·도구 화면 검수",
+    "intro": "comma,는 과잉된 일상에 쉼표를 제안하는 제 라이프스타일 브랜드입니다. 한국의 반지하 자취방에서 짐을 옮기고 닦는 1인칭 게임으로 풀었습니다.",
+    "me": "브랜드·게임 기획, 여백 규칙과 화면 설계, 공간·도구 시안 검수",
     "ai": "ChatGPT·Gemini가 공간과 HUD의 시각화 시안을, ChatGPT가 손·도구·인벤토리 이미지를 만들었습니다.",
     "stage": "개인 게임 기획 · AI 제작 시안",
     "process": [
       {
         "phase": "브랜드와 정리 규칙",
         "title": "적정 여백 60–80%",
-        "body": "방을 끝까지 비우면 생활할 자리도 사라졌습니다. 65% 시안에는 침대와 책상을 남기고 이 상태를 정리 목표로 삼았습니다.",
+        "body": "처음엔 청결도를 끝까지 채우게 했습니다. 98% 시안은 살림까지 사라져, 65%처럼 통로가 트이고 침대와 책상이 남는 정도를 목표로 바꿨습니다.",
         "images": [
           "messy",
           "mid",
@@ -276,7 +263,7 @@ Object.assign(D.pages,{
       {
         "phase": "HUD의 중간 시도",
         "title": "여백 게이지와 도구 선택",
-        "body": "점수와 과제를 덜고 위에는 여백 범위, 아래에는 현재 도구를 뒀습니다. 인벤토리에서는 목록과 선택한 도구가 대응하도록 했습니다.",
+        "body": "시안에서는 여백 게이지와 도구를 화면 가장자리에 뒀습니다. 짐을 걷어 낸 바닥에 작은 창으로 들어온 빛이 닿는 순간을 정리의 보상으로 잡았습니다.",
         "images": [
           "candidate-1",
           "hud"
@@ -352,7 +339,7 @@ Object.assign(D.pages,{
       {
         "phase": "직접 플레이로 조작 검증",
         "title": "대시와 점프를 따로 검증",
-        "body": "같은 방에서 이동안 세 가지를 번갈아 플레이했습니다. 대시는 참고작의 수치를 환산한 안, 점프는 휴포리아 조정안을 골랐습니다."
+        "body": "세 가지 이동안을 직접 시험했습니다. 점프 높이와 초당 이동 거리의 비율을 0.36에서 0.61로 높이고, 대시로 건널 구덩이와 발판 높이도 조정했습니다."
       }
     ],
     "status": "HUD 확대 적용 · 960 × 540 시야 유지",
@@ -381,7 +368,7 @@ Object.assign(D.pages,{
   },
   "method": {
     "world": "archive",
-    "nav": "전시 이후 달라진 적 설계",
+    "nav": "휴포리아 · 적 설계",
     "title": "유물이 바꾼 적의 행동",
     "intro": "전시판의 골렘에서 출발해, 베타에서는 생물의 습성과 유물의 영향을 공격 동작에 담았습니다.",
     "me": "전시 이후 적의 변형 기준 기획, 공격 전조와 모션 선정",
@@ -421,12 +408,12 @@ Object.assign(D.pages,{
     "world": "huephoria",
     "nav": "게임 소개",
     "title": "HUEPHORIA",
-    "stage": "졸업 전시판 제작 · 1·2구역 베타 테스트",
+    "stage": "2인 졸업전시 · 이후 1·2구역 개인 개발",
     "intro": "붉은 심장을 지닌 아덴이 색을 잃은 왕국을 탐험하는 2D 메트로배니아입니다. 보스에게 얻은 능력으로 지나온 길을 다시 엽니다.",
     "summary": [
       {
         "label": "색과 전투",
-        "text": "보스에게 얻은 색을 전투 기술로 씁니다. 붉은 기술은 벽도 부숩니다."
+        "text": "적의 눈과 코어에 남은 색이 전투의 단서입니다. 붉은 베기는 적을 치고 갈라진 벽도 부숩니다."
       },
       {
         "label": "탐험과 이동",
@@ -434,15 +421,31 @@ Object.assign(D.pages,{
       },
       {
         "label": "공격과 회복",
-        "text": "공격과 회복은 심장 자원을 함께 소모합니다."
+        "text": "붉은 베기 한 번에 심장 2칸을 씁니다. 이만큼 모으는 데 필요한 일반 공격 적중은 2회에서 4회로 늘렸습니다. 패링은 성공 2회면 충분합니다."
       }
     ],
-    "me": "세계관·플레이 규칙 기획, 캐릭터·맵·UI 제작 방향과 플레이 검수",
+    "me": "기획 총괄, 세계관·전투 규칙 설계, 전시 맵 두 곳의 동선·도트 제작",
     "ai": "이미지와 모션 시안 제작, Unity 구현과 실행 검사에 AI를 활용했습니다.",
+    "team": "4인으로 기획을 시작해 2인이 졸업전시 체험판을 제작했습니다. 첫 러프와 초기 채색 일러스트, 전시판 수호골렘의 디자인과 일부 모션은 팀원 작업입니다.",
     "hero": [
       "exhibit"
     ],
-    "process": []
+    "process": [
+      {
+        "phase": "전투 규칙 · 시험 빌드 직접 플레이",
+        "title": "회복할 거리를 만드는 1.2초",
+        "body": "공격과 회복에 같은 심장을 써도 맞으면서 버틸 수 있었습니다. 회복 중 멈추는 시간을 0.6초에서 1.2초로 늘리고 직접 해 보니, 가까이선 회복 도중 맞았습니다.",
+        "images": [
+          "exhibit-golem",
+          "heal"
+        ],
+        "extraTitle": "초기 기획안과 붉은 능력의 탐험 활용",
+        "extraImages": [
+          "plan",
+          "red"
+        ]
+      }
+    ]
   }
 });
 Object.assign(window.RECORD_CONTENT,{
@@ -454,9 +457,9 @@ Object.assign(window.RECORD_CONTENT,{
       {
         "id": "first-paper-rough",
         "src": "assets/development/aden-first-paper-rough.jpg",
-        "label": "처음의 종이 러프",
+        "label": "첫 종이 러프 · 팀원 드로잉",
         "alt": "종이 러프에서 가면·망토·복장·동작 탐색",
-        "caption": "앞·옆·뒤 모습과 동작을 탐색한 첫 러프.",
+        "caption": "팀원이 그린 초기 러프. 가면과 망토가 앞·옆·뒤에서 어떻게 이어질지 검토했습니다.",
         "width": 4744,
         "height": 3560,
         "format": "portrait",
@@ -777,41 +780,6 @@ Object.assign(window.RECORD_CONTENT,{
         "height": 457,
         "format": "landscape",
         "previewSrc": "assets/compact/root-route-preview.jpg"
-      },
-      {
-        "id": "plan",
-        "src": "assets/process/early-lean-canvas.png",
-        "label": "처음 작성한 린캔버스",
-        "alt": "탐험과 도전, 핸드 드로잉 아트를 정리한 휴포리아 초기 린캔버스",
-        "caption": "처음 기대한 플레이 경험과 아트 방향을 적은 기획 출발점.",
-        "format": "landscape",
-        "previewSrc": "assets/compact/lean-canvas-preview.jpg",
-        "width": 1000,
-        "height": 579
-      },
-      {
-        "id": "red",
-        "src": "assets/hue-original/red-wall-runtime.jpg",
-        "label": "RED로 벽을 연 순간",
-        "caption": "RED로 붉은 벽을 부수고 지나갈 길을 연 게임 스크린샷.",
-        "alt": "붉은 벽을 부순 주인공과 RED 효과가 보이는 게임 스크린샷",
-        "width": 1920,
-        "height": 1080,
-        "period": "2026-11-11",
-        "source": "32_red_wall_ok.jpg",
-        "previewSrc": "assets/compact/red-wall-preview.jpg"
-      },
-      {
-        "id": "heal",
-        "src": "assets/hue-original/heart-heal-runtime.jpg",
-        "label": "심장을 써서 회복",
-        "caption": "회복 직후 체력은 차고 심장 게이지는 비워집니다.",
-        "alt": "회복 후 체력이 차고 심장 게이지가 0/10이 된 게임 스크린샷",
-        "width": 1920,
-        "height": 1080,
-        "period": "2026-11-11",
-        "source": "38_hp_in_mid.jpg",
-        "previewSrc": "assets/compact/heart-heal-preview.jpg"
       },
       {
         "id": "ability-plan",
@@ -1297,12 +1265,54 @@ Object.assign(window.RECORD_CONTENT,{
         "alt": "식물과 가지가 앞쪽에 놓인 전시판 시작 구간의 게임 스크린샷",
         "caption": "붉은 망토의 플레이어 캐릭터가 거목 아래 지하를 탐험하는 장면.",
         "previewSrc": "assets/compact/exhibition-map-preview.jpg"
+      },
+      {
+        "id": "plan",
+        "src": "assets/process/early-lean-canvas.png",
+        "label": "처음 작성한 린캔버스",
+        "alt": "탐험과 도전, 핸드 드로잉 아트를 정리한 휴포리아 초기 린캔버스",
+        "caption": "처음 기대한 플레이 경험과 아트 방향을 적은 기획 출발점.",
+        "format": "landscape",
+        "previewSrc": "assets/compact/lean-canvas-preview.jpg",
+        "width": 1000,
+        "height": 579
+      },
+      {
+        "id": "red",
+        "src": "assets/hue-original/red-wall-runtime.jpg",
+        "label": "RED로 벽을 연 순간",
+        "caption": "RED로 붉은 벽을 부수고 지나갈 길을 연 게임 스크린샷.",
+        "alt": "붉은 벽을 부순 주인공과 RED 효과가 보이는 게임 스크린샷",
+        "width": 1920,
+        "height": 1080,
+        "period": "2026-11-11",
+        "source": "32_red_wall_ok.jpg",
+        "previewSrc": "assets/compact/red-wall-preview.jpg"
+      },
+      {
+        "id": "heal",
+        "src": "assets/hue-original/heart-heal-runtime.jpg",
+        "label": "심장을 써서 회복",
+        "caption": "회복 직후 체력은 차고 심장 게이지는 비워집니다.",
+        "alt": "회복 후 체력이 차고 심장 게이지가 0/10이 된 게임 스크린샷",
+        "width": 1920,
+        "height": 1080,
+        "period": "2026-11-11",
+        "source": "38_hp_in_mid.jpg",
+        "previewSrc": "assets/compact/heart-heal-preview.jpg"
+      },
+      {
+        "id": "exhibit-golem",
+        "src": "assets/process/hue-golem-exhibit.webp",
+        "label": "전시 체험판 · 수호골렘 전투",
+        "alt": "전시 체험판에서 플레이어 캐릭터와 수호골렘이 마주한 전투 화면",
+        "caption": "졸업전시 체험판의 실제 전투 화면입니다. 수호골렘 디자인과 일부 모션은 팀원이 제작했습니다."
       }
     ]
   }
 });
-const chapterSets={"huephoria":["intro","aden","level","camera"],"comma":["space"],"archive":["method"]};
+const chapterSets={"huephoria":["intro","aden","level","camera"],"comma":["space"],"archive":["pioneer","method"]};
 for(const world of D.worlds) world.pages=chapterSets[world.id];
-Object.assign(D.worlds.find(w=>w.id==="archive"),{title:"휴포리아 · 전시 이후 적 설계",line:"휴포리아의 유물과 주인공의 시점을 적의 외형과 행동에 담은 과정"});
+Object.assign(D.worlds.find(w=>w.id==="archive"),{title:"피오니어 · 경영 규칙과 휴포리아 · 적 설계",line:"피오니어의 투자와 매출, 휴포리아의 적을 설계한 기록"});
 window.RECORD_CONNECTIONS={"method":[["huephoria","intro","휴포리아 게임 소개"]]};
 })();
