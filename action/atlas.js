@@ -69,7 +69,7 @@
         </div>
         ${entries.map(([id,w],i) => {
           const [l,t,width,height]=w.area;
-          const x=(w.label[0]-l)*100/width, y=(w.label[1]-t)*100/height;
+          const x=(w.point[0]-l)*100/width, y=(w.point[1]-t)*100/height;
           return `<a class="isle ${id}" data-island="${id}" href="#/${homeFor(id)}" style="--left:${l}%;--top:${t}%;--w:${width}%;--h:${height}%;--x:${x}%;--y:${y}%">
             <span class="isle-label">
               <span class="locator">${marker(i)}</span>
@@ -80,33 +80,75 @@
       </nav>
     </section>`;
   }
-  // Keep the picture in viewport coordinates while the destination renders underneath.
-  // Shift the selected landmark toward the centre as the camera accelerates into it.
-  function dive(id) {
-    const img = app.querySelector('.sea');
-    if (!img?.naturalWidth || !motion()) return;
-    const r = img.getBoundingClientRect();
-    const [x,y] = worlds[id].point;
-    const px = r.width*x/100, py = r.height*y/100;
-    const dx = innerWidth/2 - r.left - px, dy = innerHeight/2 - r.top - py;
-    const overlay = document.createElement('div');
-    overlay.className = 'flight';
-    overlay.setAttribute('aria-hidden','true');
-    const copy = new Image();
-    copy.src = img.currentSrc;
-    Object.assign(copy.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px',transformOrigin: px+'px '+py+'px'});
-    overlay.append(copy);
-    document.body.append(overlay);
-    const timings = [[0,1,0],[.17,1.1,.16],[.38,1.48,.54],[.56,2.25,.86],[.72,3.7,.98],[.88,6.75,1],[1,10,1]];
-    const duration = 620;
-    copy.animate(timings.map(([offset,scale,aim])=>({
-      offset, transform:`translate3d(${dx*aim}px,${dy*aim}px,0) scale(${scale})`
-    })),{duration,fill:'both'});
-    const fade = overlay.animate([{opacity:1},{opacity:1,offset:.62},{opacity:0}],{duration,fill:'both'});
-    fade.onfinish = () => overlay.remove();
+  // Carry the selected name from the artwork into the chapter heading.
+  // The illustrated map stays at its native scale throughout the cut.
+  function mapOrigin(map,id){
+    const name=map.querySelector('[data-island="'+id+'"] strong');
+    const range=document.createRange();
+    range.selectNodeContents(name);
+    const r=range.getBoundingClientRect();
+    const box=map.getBoundingClientRect();
+    return {map,name,r,box};
   }
 
+  function enterWorld({map,name,r,box},scene){
+    const heading=scene.querySelector('.wordmark');
+    const range=document.createRange();
+    range.selectNodeContents(heading);
+    const end=range.getBoundingClientRect();
+    if(!end.width || !r.width || r.bottom<0 || r.top>innerHeight)return;
+    const dx=r.left+r.width/2-end.left-end.width/2;
+    const dy=r.top+r.height/2-end.top-end.height/2;
+    const ratio=r.width/end.width;
+    const bounds=heading.getBoundingClientRect();
+    heading.style.transformOrigin=(end.left+end.width/2-bounds.left)+'px '+(end.top+end.height/2-bounds.top)+'px';
+    // Keep one wordmark on screen. The rest of the map dissolves into
+    // the chapter's own background while its opening spread is laid out.
+    map.removeAttribute('id');
+    map.classList.add('flight');
+    map.inert=true;
+    map.setAttribute('aria-hidden','true');
+    name.style.visibility='hidden';
+    Object.assign(map.style,{top:box.top+'px',left:box.left+'px',width:box.width+'px',height:box.height+'px'});
+    document.body.append(map);
+    const ease='cubic-bezier(.22,.8,.2,1)';
+    const from='translate3d('+dx+'px,'+dy+'px,0) scale('+ratio+')';
+    const ink=getComputedStyle(heading).color;
+    heading.animate([
+      {transform:from,color:"#fff1cd",offset:0},{transform:from,color:"#fff1cd",offset:.09,easing:'cubic-bezier(.56,.01,.17,1)'},
+      {transform:'translate3d(0,0,0) scale(1)',color:ink}
+    ],{duration:615});
+    map.querySelectorAll('.isle,.top,.pin').forEach(el=>{
+      el.animate([{opacity:1},{opacity:0}],{duration:155,fill:'forwards'});
+    });
+    const exit=map.animate([{opacity:1},{opacity:0}],{duration:410,easing:'cubic-bezier(.43,0,.43,1)',fill:'forwards'});
+    exit.onfinish=()=>map.remove();
+    for(const [selector,delay] of [['.mast span,.mast a',345],['.steps',385],['.reading',430],['.pager',450]]){
+      scene.querySelectorAll(selector).forEach(el=>el.animate([
+        {opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}
+      ],{duration:260,delay,fill:'backwards',easing:ease}));
+    }
+  }
 
+  // Match the old and new underline in viewport space. Each step may have
+  // a different width, and a reader can jump directly across several steps.
+  function turnPage(scene,old){
+    const line=scene.querySelector('.step-ink');
+    const end=line.getBoundingClientRect();
+    if(!end.width || !old.width)return;
+    const offset=old.left-end.left;
+    if(Math.abs(offset)<1)return;
+    const direction=offset<0?1:-1;
+    const delta=old.width/end.width;
+    line.animate([
+      {transform:'translateX('+offset+'px) scaleX('+delta+')'},
+      {transform:'translateX(0) scaleX(1)'}
+    ],{duration:365,easing:'cubic-bezier(.37,.01,.16,1)'});
+    scene.querySelector('.reading').animate([
+      {opacity:.12,transform:'translate3d(0,'+direction*14+'px,0)'},
+      {opacity:1,transform:'translate3d(0,0,0)'}
+    ],{duration:270,easing:'cubic-bezier(.18,.7,.25,1)'});
+  }
   function picture(src,alt,position='center') {
     return `<img src="${asset(src)}" alt="${alt}" decoding="async" style="object-position:${position}">`;
   }
@@ -157,6 +199,7 @@
       ${intro}
       ${figure?`<div class="evidence">${figure}</div>`:''}
       ${row.series?photos(row.series,'sequence'):''}
+      ${row.test?`<div class="validation"><h3>${row.test[0]}</h3><p>${row.test[1]}</p></div>`:''}
       ${row.question?`<p class="pending">${row.question}</p>`:''}
       ${row.pair?`<div class="camera"><h3>점프하기 전에 착지할 곳이 보이는가?</h3>${photos(row.pair,'sequence')}</div>`:''}
     </section>`;
@@ -171,13 +214,13 @@
   }
 
   const records = [
-    {key:'process', title:'디자인 프로세스', body:()=>`
+    {key:'process', title:'디자인 프로세스', lead:'첫 10분 안에 어떤 선택을 하게 될지 정하고 직접 플레이하며 확인합니다.', body:()=>`
       <ol>${method.map((desc,i)=>`<li><b><span>${num(i+1)}</span>${phaseLabels[i]}</b><p>${desc}</p></li>`).join('')}</ol>`},
-    {key:'tools', title:'사용 도구', body:()=>`
+    {key:'tools', title:'사용 도구', lead:'시안은 같은 조건에서 비교하고, 규칙은 직접 플레이한 뒤 채택합니다.', body:()=>`
       <dl>${practices.map(([use,names,example])=>`<div><dt>${use}</dt><dd><b>${names}</b><p>${example}</p></dd></div>`).join('')}</dl>`},
-    {key:'mcp', title:'MCP 활용', body:()=>`
+    {key:'mcp', title:'MCP 활용', lead:'AI가 작업 도구에서 직접 확인할 항목을 정하고, 수정 전후를 제가 다시 비교합니다.', body:()=>`
       <dl>${connections.map(([name,desc])=>`<div><dt>${name}</dt><dd>${desc}</dd></div>`).join('')}
-        <div><dt>자료 조사</dt><dd>Steam에서 부정적인 리뷰를, Context7과 Microsoft Learn에서 Unity 입력 처리와 C# 문서를 확인했습니다. Firecrawl로 웹 본문을, YouTube Transcript로 공개 영상 자막을 읽고 Serena로 함수 호출 위치를 찾았습니다.</dd></div>
+        <div><dt>자료 조사</dt><dd>Steam 리뷰에서 플레이어가 불편을 겪은 구간을 찾았습니다. Context7과 Microsoft Learn으로 Unity 입력 처리와 C# 문서를 확인하고 Serena로 함수 호출 위치를 찾았습니다. Firecrawl과 YouTube Transcript로 공개 글과 영상 자막을 검토했습니다.</dd></div>
       </dl>`}
   ];
   function record(index){
@@ -188,7 +231,7 @@
         <small>아이콘 <a href="https://game-icons.net/" rel="noopener">Lorc · Game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a> (크기와 색상 조정) &nbsp; / &nbsp; <a href="pretendard-license.txt">Pretendard · SIL OFL</a></small>
       </footer>`;
     return `<section id="archive-${entry.key}" class="record">
-      <h2>${entry.title}</h2>${entry.body()}
+      <div class="record-heading"><h2>${entry.title}</h2>${entry.lead?`<p>${entry.lead}</p>`:''}</div>${entry.body()}
     </section>${entry.key==='mcp'?credits:''}`;
   }
 
@@ -199,7 +242,7 @@
     return `<article id="${id}" class="chapter" aria-label="${worlds[id].name}">
       ${heading(id)}
       <nav class="steps measure" aria-label="${id==='archive'?'아카이브 목차':'디자인 프로세스'}">
-        ${pages.map(({title},i)=>`<a href="${href(i)}" ${i===index?'aria-current="step"':''}><small>${num(i+1)}</small>${title}</a>`).join('')}
+        ${pages.map(({title},i)=>`<a href="${href(i)}" ${i===index?'aria-current="step"':''}><small>${num(i+1)}</small>${title}${i===index?'<i class="step-ink" aria-hidden="true"></i>':''}</a>`).join('')}
       </nav>
       <div class="reading measure">
         ${id==='archive'?record(index):stage(id,stories[id][index],index)}
@@ -227,15 +270,18 @@
     }
     const pages=name==='archive'?records:stories[name].map((_,i)=>({key:String(i+1),title:phaseLabels[i]}));
     const index=Math.max(0,pages.findIndex(entry=>entry.key===sub));
-    return {id:name, label:worlds[name].name+' · '+pages[index].title,
+    return {id:name, index, label:worlds[name].name+' · '+pages[index].title,
       html:chapter(name,index,pages), path:name+'/'+pages[index].key};
   }
 
   function render(){
-    const {id,html,label,path}=route();
+    const {id,html,label,path,index}=route();
     if(location.hash!=='#/'+path)history.replaceState(null,'','#/'+path);
     document.querySelector('.flight')?.remove();
-    if(app.firstElementChild?.id==='world' && Object.hasOwn(worlds,id))dive(id);
+    const previous=app.firstElementChild;
+    const origin=motion() && previous?.id==='world' && Object.hasOwn(worlds,id)?mapOrigin(previous,id):null;
+    const oldLine=motion() && previous?.id===id?previous.querySelector('.step-ink')?.getBoundingClientRect():null;
+    swipe=null;
     app.innerHTML=html;
     const scene=app.firstElementChild;
     document.title=label?label+' | '+title:title;
@@ -243,11 +289,84 @@
     scene.tabIndex=-1;
     scene.focus({preventScroll:true});
     window.scrollTo(0,0);
+    if(origin)enterWorld(origin,scene);
+    if(oldLine)turnPage(scene,oldLine);
+    if(index!==undefined && stories[id]?.[index+1] && !navigator.connection?.saveData){
+      // Decode only the following spread once this one has been drawn.
+      requestAnimationFrame(()=>{
+        if(!scene.isConnected)return;
+        const next=stories[id][index+1];
+        const art=[...(next.shots||[]),...(next.series||[]),...(next.pair||[])].map(([src])=>src);
+        for(const src of [...art,...(next.poses||[]),...(next.cards||[])]){
+          const preload=new Image();
+          preload.fetchPriority='low';
+          preload.src=asset(src);
+          preload.decode().catch(()=>{});
+        }
+      });
+    }
     if(id==='status'){
       const map=new Image();
       map.src='archipelago.webp?v=20261212-original';
     }
   }
+
+  // A wheel gesture changes at most one step. If a page is taller than
+  // the viewport, the gesture first belongs to the native document scroll.
+  function atEdge(dir){
+    const el=document.scrollingElement;
+    return dir>0?el.scrollTop+el.clientHeight>=el.scrollHeight-2:el.scrollTop<=2;
+  }
+  function adjacent(dir){
+    return app.querySelector(dir>0?'[data-next]':'[data-prev]');
+  }
+  const wheel={time:-Infinity,turn:-Infinity,dir:0,travel:0,consumed:false};
+  window.addEventListener('wheel',event=>{
+    if(!app.querySelector('.chapter') || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+       event.altKey || event.shiftKey || Math.abs(event.deltaX)>=Math.abs(event.deltaY))return;
+    const dir=Math.sign(event.deltaY);
+    const now=performance.now();
+    const turned=dir!==wheel.dir;
+    if(turned || now-wheel.time>165){
+      wheel.travel=0;
+      wheel.consumed=now-wheel.turn<(turned?125:375);
+    }
+    wheel.dir=dir;
+    wheel.time=now;
+    if(!atEdge(dir)){
+      wheel.consumed=true;
+      return;
+    }
+    const el=adjacent(dir);
+    if(!el)return;
+    event.preventDefault();
+    if(wheel.consumed)return;
+    const unit=event.deltaMode===1?17:event.deltaMode===2?innerHeight:1;
+    wheel.travel+=Math.abs(event.deltaY)*unit;
+    if(wheel.travel<38)return;
+    wheel.consumed=true;
+    wheel.turn=now;
+    el.click();
+  },{passive:false});
+
+  let swipe=null;
+  window.addEventListener('touchstart',event=>{
+    swipe=null;
+    if(event.touches.length!==1 || !app.querySelector('.chapter'))return;
+    const {clientX:x,clientY:y}=event.touches[0];
+    swipe={x,y,first:atEdge(-1),last:atEdge(1)};
+  },{passive:true});
+  window.addEventListener('touchcancel',()=>{swipe=null;},{passive:true});
+  window.addEventListener('touchend',event=>{
+    const start=swipe;
+    swipe=null;
+    if(!start || event.touches.length || !event.changedTouches.length)return;
+    const touch=event.changedTouches[0];
+    const dy=start.y-touch.clientY;
+    if(Math.abs(dy)<65 || Math.abs(dy)<1.5*Math.abs(start.x-touch.clientX))return;
+    const dir=Math.sign(dy);
+    if((dir>0?start.last:start.first)&&atEdge(dir))adjacent(dir)?.click();
+  },{passive:true});
 
   document.addEventListener('keydown',event=>{
     if(event.repeat||event.altKey||event.ctrlKey||event.metaKey)return;
