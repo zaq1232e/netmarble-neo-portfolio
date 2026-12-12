@@ -108,7 +108,7 @@
 
 
   function picture(src,alt,position='center') {
-    return `<img src="${asset(src)}" alt="${alt}" loading="lazy" decoding="async" style="object-position:${position}">`;
+    return `<img src="${asset(src)}" alt="${alt}" decoding="async" style="object-position:${position}">`;
   }
   function photos(items,style='') {
     return `<div class="photos ${style} count-${items.length}">${items.map(([src,caption,extra,full])=>{
@@ -145,8 +145,7 @@
     const phase = i+1;
     const figure=pictures(row);
     const intro = `<div class="copy">
-      <p class="phase">${num(phase)} &nbsp; ${phaseLabels[i]}</p>
-      <h3>${row.title.replace('\n','<br>')}</h3>
+      <h2>${row.title.replace('\n','<br>')}</h2>
       <p>${row.body}</p>
       ${row.detail?`<p>${row.detail}</p>`:''}
       ${row.note?`<p class="note">${row.note}</p>`:''}
@@ -154,12 +153,12 @@
       ${row.changes && row.shots?pictures({changes:row.changes}):''}
       ${row.role?`<div class="role"><b>${row.role}</b><p>${row.work}</p></div>`:''}
     </div>`;
-    return `<section class="stage ${!i?'hero':''} ${row.series?'sequence-stage':''}" id="${id}-${phase}" data-phase="${phase}">
+    return `<section class="stage ${!i?'hero':''} ${row.series?'sequence-stage':row.pair?'review-stage':row.shots?.length===2?'compare-stage':''}" id="${id}-${phase}" data-phase="${phase}">
       ${intro}
       ${figure?`<div class="evidence">${figure}</div>`:''}
       ${row.series?photos(row.series,'sequence'):''}
       ${row.question?`<p class="pending">${row.question}</p>`:''}
-      ${row.pair?`<div class="camera"><h4>점프하기 전에 착지할 곳이 보이는가?</h4>${photos(row.pair,'sequence')}</div>`:''}
+      ${row.pair?`<div class="camera"><h3>점프하기 전에 착지할 곳이 보이는가?</h3>${photos(row.pair,'sequence')}</div>`:''}
     </section>`;
   }
   function heading(id) {
@@ -170,56 +169,75 @@
       <a href="#/world" data-return>${icon('map')}월드맵</a>
     </div></header>`;
   }
-  function project(id) {
-    return `<article id="${id}" class="chapter" aria-label="${worlds[id].name}">
-      ${heading(id)}<div class="measure">${stories[id].map((row,i)=>stage(id,row,i)).join('')}</div>
-    </article>`;
+
+  const records = [
+    {key:'process', title:'디자인 프로세스', body:()=>`
+      <ol>${method.map((desc,i)=>`<li><b><span>${num(i+1)}</span>${phaseLabels[i]}</b><p>${desc}</p></li>`).join('')}</ol>`},
+    {key:'tools', title:'사용 도구', body:()=>`
+      <dl>${practices.map(([use,names,example])=>`<div><dt>${use}</dt><dd><b>${names}</b><p>${example}</p></dd></div>`).join('')}</dl>`},
+    {key:'mcp', title:'MCP 활용', body:()=>`
+      <dl>${connections.map(([name,desc])=>`<div><dt>${name}</dt><dd>${desc}</dd></div>`).join('')}
+        <div><dt>자료 조사</dt><dd>Steam에서 부정적인 리뷰를, Context7과 Microsoft Learn에서 Unity 입력 처리와 C# 문서를 확인했습니다. Firecrawl로 웹 본문을, YouTube Transcript로 공개 영상 자막을 읽고 Serena로 함수 호출 위치를 찾았습니다.</dd></div>
+      </dl>`}
+  ];
+  function record(index){
+    const entry=records[index];
+    const credits=`
+      <footer class="credits">
+        <div><b>정지수</b><a href="mailto:zaq1232e@naver.com">zaq1232e@naver.com</a></div>
+        <small>아이콘 <a href="https://game-icons.net/" rel="noopener">Lorc · Game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a> (크기와 색상 조정) &nbsp; / &nbsp; <a href="pretendard-license.txt">Pretendard · SIL OFL</a></small>
+      </footer>`;
+    return `<section id="archive-${entry.key}" class="record">
+      <h2>${entry.title}</h2>${entry.body()}
+    </section>${entry.key==='mcp'?credits:''}`;
   }
-  function archive() {
-    return `<article id="archive" class="chapter" aria-label="아카이브">
-      ${heading('archive')}
-      <div class="measure">
-        <section id="archive-process" class="record">
-          <h3>디자인 프로세스</h3>
-          <ol>${method.map((desc,i)=>`<li><b><span>${num(i+1)}</span>${phaseLabels[i]}</b><p>${desc}</p></li>`).join('')}</ol>
-        </section>
-        <section id="archive-tools" class="record">
-          <h3>사용 도구</h3>
-          <dl>${practices.map(([use,names,example])=>`<div><dt>${use}</dt><dd><b>${names}</b><p>${example}</p></dd></div>`).join('')}</dl>
-        </section>
-        <section id="archive-mcp" class="record">
-          <h3>MCP 활용</h3>
-          <dl>${connections.map(([name,desc])=>`<div><dt>${name}</dt><dd>${desc}</dd></div>`).join('')}
-            <div><dt>자료 조사</dt><dd>Steam에서 부정적인 리뷰를, Context7과 Microsoft Learn에서 Unity 입력 처리와 C# 문서를 확인했습니다. Firecrawl로 웹 본문을, YouTube Transcript로 공개 영상 자막을 읽고 Serena로 함수 호출 위치를 찾았습니다.</dd></div>
-          </dl>
-        </section>
-        <footer class="credits">
-          <div><b>정지수</b><a href="mailto:zaq1232e@naver.com">zaq1232e@naver.com</a></div>
-          <small>아이콘 <a href="https://game-icons.net/" rel="noopener">Lorc · Game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a> (크기와 색상 조정) &nbsp; / &nbsp; <a href="pretendard-license.txt">Pretendard · SIL OFL</a></small>
-        </footer>
+
+  // Page turns change the design step. Evidence within a step is always visible.
+  function chapter(id,index,pages){
+    const href=i=>'#/'+id+'/'+pages[i].key;
+    const last=index===pages.length-1;
+    return `<article id="${id}" class="chapter" aria-label="${worlds[id].name}">
+      ${heading(id)}
+      <nav class="steps measure" aria-label="${id==='archive'?'아카이브 목차':'디자인 프로세스'}">
+        ${pages.map(({title},i)=>`<a href="${href(i)}" ${i===index?'aria-current="step"':''}><small>${num(i+1)}</small>${title}</a>`).join('')}
+      </nav>
+      <div class="reading measure">
+        ${id==='archive'?record(index):stage(id,stories[id][index],index)}
       </div>
+      <footer class="pager">
+        <div class="measure">
+          ${index?`<a class="back" data-prev href="${href(index-1)}" aria-label="이전 단계, ${pages[index-1].title}">${arrow}${pages[index-1].title}</a>`:'<span></span>'}
+          <span class="folio">${num(index+1)} <b>/</b> ${num(pages.length)}</span>
+          ${last?`<a class="forward" data-finish href="#/world">월드맵으로${arrow}</a>`:
+            `<a class="forward" data-next href="${href(index+1)}" aria-label="다음 단계, ${pages[index+1].title}">${pages[index+1].title}${arrow}</a>`}
+        </div>
+      </footer>
     </article>`;
   }
 
-  // Each screen owns its content. Only a selected world mounts its reading material.
-  const scenes = {start, status:intro, world:worldMap, archive};
+  const scenes = {start, status:intro, world:worldMap};
   const labels = {start:'', status:'기획자 소개', world:'월드맵'};
   const title = document.title;
   function route(){
     const raw=location.hash.replace(/^#\/?(?:folio\/)?/,'').replace(/\/$/,'')||'start';
     const [name,sub]=(Object.hasOwn(alias,raw)?alias[raw]:raw).split('/');
-    const id=Object.hasOwn(scenes,name)||Object.hasOwn(stories,name)?name:'world';
-    const anchor=sub && sub!=='1' && sub!=='process' ? id+'-'+sub : '';
-    return {id,anchor};
+    if(!Object.hasOwn(worlds,name)){
+      const id=Object.hasOwn(scenes,name)?name:'world';
+      return {id, label:labels[id], html:scenes[id](), path:id};
+    }
+    const pages=name==='archive'?records:stories[name].map((_,i)=>({key:String(i+1),title:phaseLabels[i]}));
+    const index=Math.max(0,pages.findIndex(entry=>entry.key===sub));
+    return {id:name, label:worlds[name].name+' · '+pages[index].title,
+      html:chapter(name,index,pages), path:name+'/'+pages[index].key};
   }
 
   function render(){
-    const {id,anchor}=route();
+    const {id,html,label,path}=route();
+    if(location.hash!=='#/'+path)history.replaceState(null,'','#/'+path);
     document.querySelector('.flight')?.remove();
-    if(app.firstElementChild?.id==='world' && Object.hasOwn(worlds,id)) dive(id);
-    app.innerHTML=Object.hasOwn(scenes,id)?scenes[id]():project(id);
+    if(app.firstElementChild?.id==='world' && Object.hasOwn(worlds,id))dive(id);
+    app.innerHTML=html;
     const scene=app.firstElementChild;
-    const label=worlds[id]?.name||labels[id];
     document.title=label?label+' | '+title:title;
     document.querySelector('meta[name=theme-color]').content=getComputedStyle(scene).getPropertyValue('--bg').trim();
     scene.tabIndex=-1;
@@ -229,28 +247,17 @@
       const map=new Image();
       map.src='archipelago.webp?v=20261212-original';
     }
-    // Links shared from older versions can still open at a specific design step.
-    const target=anchor && document.getElementById(anchor);
-    if(!target || !scene.contains(target))return;
-    const align=()=>target.scrollIntoView({block:'start',behavior:'instant'});
-    align();
-    const pending=new AbortController();
-    const cancel=()=>pending.abort();
-    for(const type of ['pointerdown','touchstart','wheel','keydown','hashchange']){
-      window.addEventListener(type,cancel,{passive:true,signal:pending.signal});
-    }
-    document.fonts.ready.then(()=>requestAnimationFrame(()=>{
-      if(!pending.signal.aborted && target.isConnected)align();
-      cancel();
-    }));
   }
 
   document.addEventListener('keydown',event=>{
     if(event.repeat||event.altKey||event.ctrlKey||event.metaKey)return;
     let link;
     if(event.key==='Escape'||event.key==='ArrowLeft'){
-      link=app.querySelector('[data-return],.top .back,.status-back');
-    }else if(event.key==='ArrowRight'||(event.key==='Enter'&&!event.target.closest('a,button'))){
+      if(event.key==='ArrowLeft')link=app.querySelector('[data-prev]');
+      link??=app.querySelector('[data-return],.top .back,.status-back');
+    }else if(event.key==='ArrowRight'){
+      link=app.querySelector('[data-next],[data-finish],[data-start],[data-map]');
+    }else if(event.key==='Enter'&&!event.target.closest('a,button')){
       link=app.querySelector('[data-start],[data-map]');
     }
     if(link){event.preventDefault();link.click();}
