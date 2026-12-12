@@ -72,14 +72,15 @@ p+p{margin-top:.85em}
 .system-panel .status-identity h1{font:600 clamp(36px,3.2vw,46px)/1.17 var(--copy);letter-spacing:.065em}
 .status-emblem .book{width:33px;height:33px;color:var(--status-gold)}
 .status-profession{line-height:1.4}
-.status-introduction{max-width:16.2em;line-height:1.57}
+.system-panel .status-skills h2{font:600 clamp(23px,1.85vw,28px)/1.38 var(--copy);color:#faf4e4;letter-spacing:-.035em}
+.profile-text{margin-top:18px}
+.profile-text .status-skill{font-size:16px;line-height:1.68;color:#d3e0e2;letter-spacing:-.014em}
 .status-contact{font-size:14px;line-height:1.55;color:#abc4cc;margin-top:14px}
 .status-contact a{color:#dcceab}
 .status-contact a:hover{text-decoration:underline}
 .status-actions a{display:inline-flex;min-height:44px;align-items:center;font-size:16px}
 .status-enter .map{width:20px;height:20px;color:#dfd9b9}
-.status-enter,.status-skill dt{font-weight:600}
-.status-skill dd{line-height:1.55}
+.status-enter{font-weight:600}
 @media (max-height:740px) and (min-width:661px){
   .status-screen{padding:12px 4vw}
   .status-content{padding-block:24px}
@@ -89,12 +90,13 @@ p+p{margin-top:.85em}
 @media(max-width:660px){
   .status-screen{padding:12px}
   .status-content{padding:21px 22px 19px;gap:16px}
-  .status-introduction,.status-contact{grid-column:1/-1;max-width:none}
-  .status-introduction,.status-skill dd{font-size:15px}
+  .status-contact{grid-column:1/-1;max-width:none}
+  .profile-text .status-skill{font-size:15px;line-height:1.58}
   .status-contact{font-size:13px;margin-top:8px}
   .system-panel .status-identity h1{font-size:31px}
   .status-emblem .book{width:25px;height:25px}
-  .status-skill dt{font-size:16px}
+  .system-panel .status-skills h2{font-size:22px}
+  .profile-text{margin-top:12px}
   .status-actions a{font-size:15px}
   .status-skill+.status-skill{margin-top:10px;padding-top:10px}
   .status-head,.status-actions{padding-inline:16px}
@@ -104,13 +106,12 @@ p+p{margin-top:.85em}
   .status-screen{padding:8px}
   .status-content{padding:15px 16px;gap:12px}
   .system-panel .status-identity h1{font-size:26px;margin-top:2px}
-  .status-introduction,.status-skill dd{font-size:14px;line-height:1.43}
-  .status-introduction{margin-top:9px}
+  .profile-text .status-skill{font-size:14px;line-height:1.49}
   .status-skill+.status-skill{margin-top:7px;padding-top:7px}
   .status-actions{padding-block:6px 9px}
   .status-skills{padding-top:10px}
-  .status-skills dl{margin-top:8px}
-  .status-skill dt{font-size:15px}
+  .profile-text{margin-top:9px}
+  .system-panel .status-skills h2{font-size:20px}
   .status-contact{font-size:12px;line-height:1.4;margin-top:7px}
 }
 @media(max-height:525px) and (min-width:661px){
@@ -121,9 +122,10 @@ p+p{margin-top:.85em}
   .status-emblem{width:30px;height:30px;margin:5px 0 14px 4px}
   .status-emblem .book{width:19px;height:19px}
   .system-panel .status-identity h1{font-size:26px;margin:5px 0}
-  .status-skill dd,.status-introduction,.status-profession,.status-skills h2{font-size:13px;line-height:1.35}
-  .status-skill dt,.status-actions a,.status-heading{font-size:14px}
-  .status-skills dl{margin-top:6px}
+  .profile-text .status-skill,.status-profession{font-size:13px;line-height:1.4}
+  .system-panel .status-skills h2{font-size:18px;line-height:1.28}
+  .status-actions a,.status-heading{font-size:14px}
+  .profile-text{margin-top:6px}
   .status-skill+.status-skill{margin-top:6px;padding-top:6px}
   .status-contact{font-size:12px;margin-top:6px}
   .status-actions{padding-block:5px 8px}
@@ -165,7 +167,7 @@ p+p{margin-top:.85em}
   .sheet{mask-image:linear-gradient(transparent,#000 7% 92%,transparent)}
 }
 @media(max-aspect-ratio:11/10){
-  .world{min-height:0;height:auto;display:flex;flex-direction:column}
+  .world{min-height:100dvh;height:auto;display:flex;flex-direction:column}
   .world .top{padding-block:10px;background:none}
   .sheet{transform:none;width:100%;aspect-ratio:auto;position:relative;left:auto;top:auto;display:flex;flex-direction:column;flex:1;justify-content:center;padding-bottom:max(2.5dvh,env(safe-area-inset-bottom))}
   .geography{position:relative;width:100%;aspect-ratio:16/9;height:auto;margin-bottom:clamp(10px,3.7dvh,38px)}
@@ -181,7 +183,7 @@ p+p{margin-top:.85em}
   .genre{color:var(--ink);font-size:clamp(13px,2.15vw,16px);justify-self:end}
 }
 @media(max-aspect-ratio:11/10) and (max-width:550px){
-  .sheet{justify-content:start}
+  .sheet{justify-content:space-evenly}
   .geography{margin-block:1dvh 2.5dvh}
   .isle .isle-label,.isle:focus-visible .isle-label,.isle:hover .isle-label{grid-template-columns:36px auto;grid-template-rows:1fr 1fr;gap:1px 1.1em;min-height:clamp(66px,11.5dvh,105px)}
   .isle .locator{grid-row:1 / span 2;font-size:14px}
@@ -190,12 +192,11 @@ p+p{margin-top:.85em}
   .isle.comma strong{font-size:26px;line-height:1.1}
 }
 
-.world .top>.read-hint{justify-self:end;font:400 clamp(13px,1.05vw,17px)/1.45 var(--copy);letter-spacing:0;pointer-events:none}
-.world .top>.read-hint::before,.world .top>.read-hint::after{display:none}
 :is(section,article)[tabindex="-1"]:focus{outline:none}
 
 /* A single reading column for each project, with its evidence alongside. */
 .chapter{
+  min-height:100dvh;
   --line:color-mix(in srgb,var(--text) 15%,transparent);
   --bar:clamp(75px,6.4vw,100px);
   background:var(--bg);color:var(--text);position:relative;
@@ -286,7 +287,6 @@ figcaption b{display:block;color:var(--text);font-size:1.13em;margin-bottom:.18e
   .top{font-size:13px;padding-block:8px}
   .top>span,.top h1{font-size:15px;letter-spacing:.07em}
   .top>span::before,.top>span::after,.top h1::before,.top h1::after{display:none}
-  .world .top>.read-hint{font-size:12px;letter-spacing:-.04em}
   .opening{padding:5.5svh 0 14svh}
   .opening h1{font-size:min(11.2vw,8svh);letter-spacing:.05em}
   .opening h1 span{font-size:min(3.7vw,2.2svh);letter-spacing:.36em}
@@ -320,7 +320,6 @@ figcaption b{display:block;color:var(--text);font-size:1.13em;margin-bottom:.18e
 }
 @media(max-width:360px){
   .world .top{padding-inline:13px}
-  .world .top>.read-hint{font-size:11px}
   .hero h3{font-size:26px}
 }
 @media(max-height:580px) and (orientation:landscape){

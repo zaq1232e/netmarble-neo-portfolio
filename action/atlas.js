@@ -40,16 +40,14 @@
             <div class="status-emblem" aria-hidden="true">${icon('book')}</div>
             <p class="status-profession">게임 시스템 · 콘텐츠 기획</p>
             <h1>정지수</h1>
-            <p class="status-introduction">첫 10분을 직접 플레이하며 어디에서 선택하고 어디에서 막히는지 살핍니다.</p>
             <div class="status-contact">삼육대학교 아트앤디자인학과<br><a href="mailto:zaq1232e@naver.com">zaq1232e@naver.com</a></div>
           </div>
           <div class="status-skills">
-            <h2>주요 역량</h2>
-            <dl>
-              <div class="status-skill"><dt>전투 밸런스 설계</dt><dd>휴포리아에서 짧은 대시만으로 회복을 반복할 수 있어 회복 시간을 0.6초에서 1.2초로 늘렸습니다.</dd></div>
-              <div class="status-skill"><dt>플레이 검증</dt><dd>피오니어의 첫 수익까지 배울 규칙이 많았습니다. 1분 안에 결과를 보도록 첫 선택을 가게 강화로 바꿨습니다.</dd></div>
-              <div class="status-skill"><dt>공간과 게임 규칙</dt><dd>콤마에서 읽던 책을 곁에 둘 수 있도록 정리 목표를 청결도 100%에서 여백 60–80%로 바꿨습니다.</dd></div>
-            </dl>
+            <h2>첫 10분, 어느 순간에<br>한 번 더 해 보고 싶어질까?</h2>
+            <div class="profile-text">
+              <p class="status-skill">디자인을 전공한 게임 기획자입니다. 직접 플레이하면서 다음 행동을 망설였던 순간, 같은 행동만 반복해도 이길 수 있었던 순간을 찾습니다.</p>
+              <p class="status-skill">휴포리아에서는 적을 피해 물러나는 거리를 바꿔 가며 회복 시간을 조정했습니다. 피오니어에서는 첫 투자 결과를 더 빨리 볼 수 있게 게임의 시작부터 다시 설계했습니다.</p>
+            </div>
           </div>
         </div>
         <footer class="status-actions">
@@ -63,7 +61,7 @@
     const entries = Object.entries(worlds);
     const marker = i => i===3 ? icon('book') : num(i+1);
     return `<section class="world" id="world" aria-label="월드맵">
-      <header class="top">${again('status','기획자 소개')}<h1>월드맵</h1><span class="read-hint">스크롤로 전체 보기 ↓</span></header>
+      <header class="top">${again('status','기획자 소개')}<h1>월드맵</h1></header>
       <nav class="sheet" aria-label="월드 선택">
         <div class="geography">
           <img class="sea" fetchpriority="high" src="archipelago.webp?v=20261212-original" alt="왼쪽 성채와 오른쪽 마을, 앞쪽 해안이 중앙의 아카이브와 다리로 이어진 월드맵">
@@ -167,7 +165,7 @@
   function heading(id) {
     const {name,genre}=worlds[id];
     return `<header class="mast"><div class="measure">
-      <h2 class="wordmark ${id}">${name}</h2>
+      <h1 class="wordmark ${id}">${name}</h1>
       <span>${genre}</span>
       <a href="#/world" data-return>${icon('map')}월드맵</a>
     </div></header>`;
@@ -203,69 +201,63 @@
     </article>`;
   }
 
-  // Render once. Anchors are shortcuts into one continuous document.
-  app.innerHTML=start()+intro()+worldMap()+Object.keys(stories).map(project).join('')+archive();
-  const status=app.querySelector('.status-window');
-  function showStatus(){
-    status.classList.remove('status-window');
-    void status.offsetWidth;
-    status.classList.add('status-window');
+  // Each screen owns its content. Only a selected world mounts its reading material.
+  const scenes = {start, status:intro, world:worldMap, archive};
+  const labels = {start:'', status:'기획자 소개', world:'월드맵'};
+  const title = document.title;
+  function route(){
+    const raw=location.hash.replace(/^#\/?(?:folio\/)?/,'').replace(/\/$/,'')||'start';
+    const [name,sub]=(Object.hasOwn(alias,raw)?alias[raw]:raw).split('/');
+    const id=Object.hasOwn(scenes,name)||Object.hasOwn(stories,name)?name:'world';
+    const anchor=sub && sub!=='1' && sub!=='process' ? id+'-'+sub : '';
+    return {id,anchor};
   }
-  function resolve(hash) {
-    const raw = hash.replace(/^#\/?(?:folio\/)?/,'').replace(/\/$/,'')||'start';
-    const key = Object.hasOwn(alias,raw) ? alias[raw] : raw;
-    const [id,sub]=key.split('/');
-    if(['status','start','world'].includes(id))return id;
-    if(!Object.hasOwn(worlds,id))return 'world';
-    const node=id+'-'+sub;
-    return sub && sub!=='1' && sub!=='process' && document.getElementById(node) ? node : id;
-  }
-  function go(hash, focus=true) {
-    const id=resolve(hash);
-    const target=document.getElementById(id);
-    if(id==='status' && motion())showStatus();
-    target.scrollIntoView({block:'start',behavior:'instant'});
-    if(focus){
-      target.tabIndex=-1;
-      target.focus({preventScroll:true});
+
+  function render(){
+    const {id,anchor}=route();
+    document.querySelector('.flight')?.remove();
+    if(app.firstElementChild?.id==='world' && Object.hasOwn(worlds,id)) dive(id);
+    app.innerHTML=Object.hasOwn(scenes,id)?scenes[id]():project(id);
+    const scene=app.firstElementChild;
+    const label=worlds[id]?.name||labels[id];
+    document.title=label?label+' | '+title:title;
+    document.querySelector('meta[name=theme-color]').content=getComputedStyle(scene).getPropertyValue('--bg').trim();
+    scene.tabIndex=-1;
+    scene.focus({preventScroll:true});
+    window.scrollTo(0,0);
+    if(id==='status'){
+      const map=new Image();
+      map.src='archipelago.webp?v=20261212-original';
     }
-  }
-  if('scrollRestoration' in history)history.scrollRestoration='manual';
-  if(!location.hash)history.replaceState(null,'','#/start');
-  go(location.hash,false);
-  // Maintain position if the webfont completes after a direct deep link.
-  const initialHash=location.hash;
-  if(!['start','status'].includes(resolve(initialHash))){
-    const opening=new AbortController();
-    const cancel=()=>opening.abort();
+    // Links shared from older versions can still open at a specific design step.
+    const target=anchor && document.getElementById(anchor);
+    if(!target || !scene.contains(target))return;
+    const align=()=>target.scrollIntoView({block:'start',behavior:'instant'});
+    align();
+    const pending=new AbortController();
+    const cancel=()=>pending.abort();
     for(const type of ['pointerdown','touchstart','wheel','keydown','hashchange']){
-      window.addEventListener(type,cancel,{passive:true,signal:opening.signal});
+      window.addEventListener(type,cancel,{passive:true,signal:pending.signal});
     }
     document.fonts.ready.then(()=>requestAnimationFrame(()=>{
-      if(!opening.signal.aborted && location.hash===initialHash)go(initialHash,false);
+      if(!pending.signal.aborted && target.isConnected)align();
       cancel();
     }));
   }
-  app.addEventListener('click',event=>{
-    const link=event.target.closest('a[href^="#/"]');
-    if(!link||event.ctrlKey||event.altKey||event.shiftKey||event.metaKey||event.button!==0)return;
-    event.preventDefault();
-    const hash=link.getAttribute('href');
-    const island=link.dataset.island||link.dataset.landing;
-    if(island)dive(island);
-    if(location.hash!==hash)history.pushState(null,'',hash);
-    go(hash);
-  });
-  window.addEventListener('hashchange',()=>go(location.hash));
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape' && scrollY>=document.getElementById('huephoria').offsetTop-1){
-      e.preventDefault();
-      app.querySelector('[data-return]').click();
+
+  document.addEventListener('keydown',event=>{
+    if(event.repeat||event.altKey||event.ctrlKey||event.metaKey)return;
+    let link;
+    if(event.key==='Escape'||event.key==='ArrowLeft'){
+      link=app.querySelector('[data-return],.top .back,.status-back');
+    }else if(event.key==='ArrowRight'||(event.key==='Enter'&&!event.target.closest('a,button'))){
+      link=app.querySelector('[data-start],[data-map]');
     }
-    if(e.key!=='Enter'||e.target.closest('a,button')||e.repeat)return;
-    for(const el of app.querySelectorAll('[data-start],[data-map]')){
-      const r=el.getBoundingClientRect();
-      if(r.top>=0 && r.bottom<=innerHeight){el.click();break;}
-    }
+    if(link){event.preventDefault();link.click();}
   });
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(!location.hash)history.replaceState(null,'','#/start');
+  window.addEventListener('hashchange',render);
+  window.addEventListener('pagehide',()=>document.querySelector('.flight')?.remove());
+  render();
 })();
