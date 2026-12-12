@@ -153,7 +153,7 @@
   const landmarks = new Map([
     ['huephoria', {x:59.2, y:30.5}],
     ['comma', {x:14, y:63.4}],
-    ['archive', {x:86.6, y:50}]
+    ['pioneer', {x:86.6, y:50}]
   ]);
 
   function landmarkPoint(node, source, rect, style, landmark) {
