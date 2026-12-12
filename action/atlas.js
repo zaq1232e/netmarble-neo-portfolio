@@ -57,7 +57,6 @@
   function start() {
     return `<main class="start">
       <div class="opening">
-        <div class="insignia">${icon('book')}</div>
         <h1><span>GAME DESIGN</span>PORTFOLIO</h1>
         ${cta('status','시작하기','data-start')}
       </div>
@@ -65,24 +64,35 @@
     </main>`;
   }
   function intro() {
-    return `<main class="intro">
-      <header class="top">${again('start','시작 화면')}<span>기획자 소개</span>${gear}</header>
-      <article class="about">
-        <div class="bio">
-          <p class="eyebrow">게임 시스템 · 콘텐츠 기획</p>
-          <h1>정지수</h1>
-          <div class="identity">삼육대학교 아트앤디자인학과</div>
-          <h2>첫 10분, 어느 순간에<br>한 번 더 해 보고 싶어질까?</h2>
-          <p>디자인을 전공한 게임 기획자입니다. 직접 플레이하면서 다음 행동을 망설였던 순간, 같은 행동만 반복해도 이길 수 있었던 순간을 찾습니다.</p>
-          <p>휴포리아에서는 적을 피해 물러나는 거리를 바꿔 가며 회복 시간을 조정했습니다. 피오니어에서는 첫 투자 결과를 더 빨리 볼 수 있게 게임의 시작부터 다시 설계했습니다.</p>
-          <a class="contact" href="mailto:zaq1232e@naver.com">zaq1232e@naver.com</a>
+    return `<main class="status-screen">
+      <div class="status-scene" aria-hidden="true"><img class="title-art" src="overlook.webp" alt=""></div>
+      <section class="status-window system-panel" aria-label="기획자 상태창">
+        <header class="status-head">
+          <span class="status-heading"><i aria-hidden="true"></i>상태창</span>
+          <span class="status-signal"><i aria-hidden="true"></i>시스템 가동</span>
+        </header>
+        <div class="status-content">
+          <div class="status-identity">
+            <div class="status-emblem" aria-hidden="true">${icon('book')}</div>
+            <p class="status-profession">게임 시스템 · 콘텐츠 기획</p>
+            <h1>정지수</h1>
+            <p class="status-introduction">첫 10분을 직접 플레이하며 어디에서 선택하고 어디에서 막히는지 살핍니다.</p>
+            <div class="status-contact">삼육대학교 아트앤디자인학과<br><a href="mailto:zaq1232e@naver.com">zaq1232e@naver.com</a></div>
+          </div>
+          <div class="status-skills">
+            <h2>주요 역량</h2>
+            <dl>
+              <div class="status-skill"><dt>전투 밸런스 설계</dt><dd>휴포리아에서 짧은 대시만으로 회복을 반복할 수 있어 회복 시간을 0.6초에서 1.2초로 늘렸습니다.</dd></div>
+              <div class="status-skill"><dt>플레이 검증</dt><dd>피오니어를 직접 해 보고, 첫 1분 안에 투자 결과를 볼 수 있도록 가게 강화를 첫 선택으로 바꿨습니다.</dd></div>
+              <div class="status-skill"><dt>공간과 게임 규칙</dt><dd>콤마에서 읽던 책도 남겨 둘 수 있도록 정리 목표를 청결도 100%에서 여백 60–80%로 바꿨습니다.</dd></div>
+            </dl>
+          </div>
         </div>
-        <figure class="exhibit">
-          <img src="${asset(book(22))}" alt="졸업전시에 출품한 휴포리아의 시연 부스">
-          <figcaption>휴포리아 졸업전시 <span>·</span> 2인 팀 기획 총괄</figcaption>
-        </figure>
-        ${cta('world','월드맵으로','data-map')}
-      </article>
+        <footer class="status-actions">
+          <a class="status-back" href="#/start">시작 화면</a>
+          <a class="status-enter" data-map href="#/world">${icon('map')}월드 선택</a>
+        </footer>
+      </section>
     </main>`;
   }
   function worldMap() {
@@ -281,8 +291,8 @@
     openDialog('환경 설정',`<div class="controls">
       ${[['motion','월드 진입 효과'],['sound','선택 효과음']].map(([key,label])=>`<button data-pref="${key}" aria-pressed="${prefs[key]}" ${key==='motion'&&reduced.matches?'disabled':''}>${label}<span>${key==='motion'&&reduced.matches?'기기에서 줄임':prefs[key]?'켜짐':'꺼짐'}</span></button>`).join('')}
       <div>좌우 방향키로 단계를 넘기고 Esc로 월드맵에 돌아갈 수 있습니다.</div>
-      <details><summary>제작 정보</summary><p>기획과 아트 디렉션 · 정지수<br>사이트 구현과 월드 일러스트 · ChatGPT</p><p>프로젝트 화면과 시안은 실제 작업 자료입니다. 휴포리아의 초기 원화와 채색, 수호골렘 디자인과 일부 모션은 팀원이 맡았습니다.</p>
-      <p>메뉴 아이콘 · <a href="https://game-icons.net/" target="_blank" rel="noopener noreferrer">Lorc, Game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a><br>원본 형태를 유지하고 색과 크기를 조정했습니다.</p></details>
+      <details><summary>제작 정보</summary><p>기획과 아트 디렉션 · 정지수<br>사이트 구현 · ChatGPT<br>시작 화면 · 정지수 제공</p><p>프로젝트 화면과 시안은 실제 작업 자료입니다. 휴포리아의 초기 원화와 채색, 수호골렘 디자인과 일부 모션은 팀원이 맡았습니다.</p>
+      <p>메뉴 아이콘 · <a href="https://game-icons.net/" target="_blank" rel="noopener noreferrer">Lorc, Game-icons.net</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a><br>원본 형태를 유지하고 색과 크기를 조정했습니다.</p><p>본문 서체 · <a href="pretendard-license.txt" target="_blank" rel="noopener">Pretendard · SIL Open Font License</a></p></details>
       </div>`,'settings-dialog');
   }
   function render() {
@@ -298,6 +308,7 @@
     index=section==='archive' ? arc.indexOf(number) : Number(number||1)-1;
     page=imageView=null;
     root.dataset.section=section;
+    root.classList.toggle('reduced-motion',!motion());
     const subtitle = worlds[section] ? worlds[section].name+' · '+(section==='archive'?arcLabels[index]:phases[index][0]) :
       ({start:'',status:'기획자 소개',world:'월드맵'})[section];
     document.title=(subtitle?subtitle+' | ':'')+'정지수 게임디자인 포트폴리오';
@@ -308,7 +319,7 @@
     h.focus({preventScroll:true});
     window.scrollTo(0,0);
     if (prev && !flight && motion()) {
-      const node=app.querySelector('.case,.shelf,.about,.opening,.world');
+      const node=app.querySelector('.case,.shelf,.opening,.world');
       node?.animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
     }
     initAnimation();
@@ -356,9 +367,9 @@
       else if (section==='status') location.hash='/start';
       else if (worlds[section]) location.hash='/world';
     }
-    if (e.key==='Enter' && !e.target.closest('button,a,summary')) app.querySelector('.gold-action')?.click();
-    if (e.key==='ArrowRight') app.querySelector('[data-next],.gold-action')?.click();
-    if (e.key==='ArrowLeft') app.querySelector('.pager .back,.top .back,[data-return]')?.click();
+    if (e.key==='Enter' && !e.target.closest('button,a,summary')) app.querySelector('[data-start],[data-map]')?.click();
+    if (e.key==='ArrowRight') app.querySelector('[data-next],[data-start],[data-map]')?.click();
+    if (e.key==='ArrowLeft') app.querySelector('.pager .back,.top .back,.status-back,[data-return]')?.click();
   });
   if ('scrollRestoration' in history) history.scrollRestoration='manual';
   window.addEventListener('hashchange',render);
